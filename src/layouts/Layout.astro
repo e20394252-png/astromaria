@@ -1,0 +1,145 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+}
+
+const { title, description = "Astomaria - Астропсихология и осознанность" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		
+		<!-- Google Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com">
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+		<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+
+		<!-- OtdelP Chat Widget -->
+		<script is:inline>
+			window.OtdelPConfig = {
+				channelId: "0320105c-f116-4d64-9648-da319f1740a8",
+				theme: "dark",
+				position: "bottom-right",
+				primaryColor: "#6366f1",
+				buttonText: "Чат с AI"
+			};
+		</script>
+		<script src="https://otdelp.ru/widget.js" async is:inline></script>
+	</head>
+	<body>
+		<!-- Background Elements -->
+		<div class="background-container">
+			<div class="orb orb-1"></div>
+			<div class="orb orb-2"></div>
+			<div class="orb orb-3"></div>
+			<div class="orb orb-4"></div>
+			<div class="orb orb-5"></div>
+			<canvas id="particles-canvas"></canvas>
+		</div>
+
+		<!-- Scroll Progress -->
+		<div class="scroll-progress"></div>
+
+		<slot />
+
+		<script>
+			// --- Particles and Client UI Logic ---
+			document.addEventListener('DOMContentLoaded', () => {
+				const canvas = document.getElementById('particles-canvas') as HTMLCanvasElement;
+				if (!canvas) return;
+				const ctx = canvas.getContext('2d');
+				if (!ctx) return;
+				let particles: any[] = [];
+				let width: number, height: number;
+
+				class Particle {
+					x: number; y: number; vx: number; vy: number; radius: number;
+					constructor() {
+						this.x = Math.random() * width;
+						this.y = Math.random() * height;
+						this.vx = (Math.random() - 0.5) * 0.5;
+						this.vy = (Math.random() - 0.5) * 0.5;
+						this.radius = Math.random() * 2;
+					}
+					update() {
+						this.x += this.vx; this.y += this.vy;
+						if (this.x < 0 || this.x > width) this.vx *= -1;
+						if (this.y < 0 || this.y > height) this.vy *= -1;
+					}
+					draw() {
+						ctx!.beginPath(); ctx!.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+						ctx!.fillStyle = 'rgba(124, 92, 252, 0.5)'; ctx!.fill();
+					}
+				}
+
+				function initParticles() {
+					width = canvas.width = window.innerWidth;
+					height = canvas.height = window.innerHeight;
+					particles = [];
+					for (let i = 0; i < 60; i++) particles.push(new Particle());
+				}
+
+				function animateParticles() {
+					ctx!.clearRect(0, 0, width, height);
+					particles.forEach(p => { p.update(); p.draw(); });
+					for (let i = 0; i < particles.length; i++) {
+						for (let j = i + 1; j < particles.length; j++) {
+							const dx = particles[i].x - particles[j].x;
+							const dy = particles[i].y - particles[j].y;
+							const dist = Math.sqrt(dx * dx + dy * dy);
+							if (dist < 150) {
+								ctx!.beginPath(); ctx!.strokeStyle = `rgba(124, 92, 252, ${1 - dist / 150})`;
+								ctx!.lineWidth = 0.5; ctx!.moveTo(particles[i].x, particles[i].y);
+								ctx!.lineTo(particles[j].x, particles[j].y); ctx!.stroke();
+							}
+						}
+					}
+					requestAnimationFrame(animateParticles);
+				}
+
+				initParticles(); animateParticles();
+				window.addEventListener('resize', initParticles);
+
+				// --- Scroll Progress ---
+				const progressBar = document.querySelector('.scroll-progress') as HTMLElement;
+				window.addEventListener('scroll', () => {
+					const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+					const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+					const scrolled = (winScroll / height) * 100;
+					if (progressBar) progressBar.style.width = scrolled + "%";
+				});
+
+				// --- Reveal Animations ---
+				const revealObserver = new IntersectionObserver((entries) => {
+					entries.forEach(entry => {
+						if (entry.isIntersecting) entry.target.classList.add('visible');
+					});
+				}, { threshold: 0.1 });
+
+				document.querySelectorAll('.reveal, .reveal--stagger').forEach(el => revealObserver.observe(el));
+
+				// --- Mouse Tracking ---
+				document.addEventListener('mousemove', (e) => {
+					const glassCards = document.querySelectorAll('.glass-card:not(.program-card)');
+					glassCards.forEach(card => {
+						const rect = card.getBoundingClientRect();
+						const x = e.clientX - rect.left;
+						const y = e.clientY - rect.top;
+						(card as HTMLElement).style.setProperty('--mouse-x', `${x}px`);
+						(card as HTMLElement).style.setProperty('--mouse-y', `${y}px`);
+					});
+				});
+			});
+		</script>
+	</body>
+</html>

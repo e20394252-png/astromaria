@@ -1,0 +1,20 @@
+# InfinityFree / Apache Configuration for Astro
+RewriteEngine On
+
+# 1. Force HTTPS (InfinityFree uses X-Forwarded-Proto for SSL detection)
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Prevent directory listing
+Options -Indexes
+
+# 3. Handle Pretty URLs (map /slug to /slug/index.html)
+# This is for Astro with trailingSlash: 'always'
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !(\.[a-zA-Z0-9]{1,5}|/)$
+RewriteRule ^(.*)$ $1/ [R=301,L]
+
+# 4. Fallback for SPA-like behavior if needed (Optional)
+# ErrorDocument 404 /404/index.html

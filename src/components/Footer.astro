@@ -1,0 +1,121 @@
+---
+---
+
+<footer class="footer section" id="contact">
+    <div class="container">
+        <div class="footer__grid">
+            <div class="footer__brand">
+                <a href="/" class="logo">
+                    <span class="logo__base">Asto</span><span class="logo__accent">maria</span>
+                </a>
+                <p>Твой гид в мире астрологии и психологии. Осознанность — это выбор, который мы делаем каждый день.</p>
+            </div>
+
+            <div class="footer__links">
+                <h4>Навигация</h4>
+                <ul>
+                    <li><a href="#philosophy">Философия</a></li>
+                    <li><a href="#moon-tips">Луна</a></li>
+                    <li><a href="#affirmations">Аффирмации</a></li>
+                    <li><a href="#practices">Практики</a></li>
+                </ul>
+            </div>
+
+            <div class="footer__social">
+                <h4>Мы в соцсетях</h4>
+                <div class="social-links">
+                    <a href="https://t.me/Astro_maria_white" target="_blank" class="social-link" title="Telegram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg>
+                    </a>
+                    <a href="https://www.instagram.com/maria_vyguzova" target="_blank" class="social-link" title="Instagram">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                    </a>
+                    <a href="https://t.me/astro_Maria_white_bot" target="_blank" class="social-link" title="Bot">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.778-7.778z"></path><path d="M12 7V3"></path><path d="M11 3h2"></path><path d="M11 21h2"></path><path d="M7 12H3"></path><path d="M3 11v2"></path><path d="M21 11v2"></path><path d="M17 12h4"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p>&copy; 2026 Astomaria. Все права защищены. Создано со звёздами.</p>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .footer {
+        border-top: 1px solid var(--glass-border);
+        background: rgba(5, 5, 8, 0.5);
+        padding-bottom: 40px;
+    }
+
+    .footer__grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 60px;
+        margin-bottom: 60px;
+    }
+
+    .footer__brand p {
+        margin-top: 24px;
+        color: var(--text-secondary);
+        max-width: 300px;
+    }
+
+    .footer__links h4, .footer__social h4 {
+        margin-bottom: 24px;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+    }
+
+    .footer__links ul li {
+        margin-bottom: 12px;
+    }
+
+    .footer__links ul li a {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+    }
+
+    .footer__links ul li a:hover {
+        color: var(--purple);
+    }
+
+    .social-links {
+        display: flex;
+        gap: 16px;
+    }
+
+    .social-link {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--glass);
+        border: 1px solid var(--glass-border);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-secondary);
+        transition: all 0.3s var(--transition);
+    }
+
+    .social-link:hover {
+        border-color: var(--purple);
+        color: var(--purple);
+        transform: translateY(-4px);
+    }
+
+    .footer__bottom {
+        padding-top: 40px;
+        border-top: 1px solid var(--glass-border);
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+    }
+
+    @media (max-width: 768px) {
+        .footer__grid { grid-template-columns: 1fr; gap: 40px; }
+    }
+</style>

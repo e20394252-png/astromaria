@@ -1,0 +1,131 @@
+---
+const moonTips = [
+    { sign: 'Телец', icon: '🌱', title: 'Комфорт и тело', tip: 'День для заботы о физическом состоянии. Вкусная еда, уют в доме, финансовые дела и телесные практики.' },
+    { sign: 'Близнецы', icon: '✨', title: 'Общение и легкость', tip: 'Время для новых знакомств, прогулок, обучения и обмена информацией. Будьте любопытны!' },
+    { sign: 'Рак', icon: '🐚', title: 'Дом и душа', tip: 'Фокус на семье, уюте и эмоциональной гигиене. Слушайте интуицию и создавайте безопасность.' },
+    { sign: 'Лев', icon: '🦁', title: 'Творчество и радость', tip: 'Будьте в центре внимания, творите, радуйте себя и детей. День для яркого самовыражения.' }
+];
+---
+
+<section class="moon-tips section" id="moon-tips">
+    <div class="container">
+        <div class="moon-tips__layout">
+            <div class="moon-tips__content">
+                <div class="section-header reveal">
+                    <span class="section-tag">Лунный календарь</span>
+                    <h2 class="section-title">Ежедневные <span class="gradient-text">ритмы Луны</span></h2>
+                    <p class="section-subtitle">Синхронизируйте свои действия с лунными влияниями для максимальной эффективности.</p>
+                </div>
+
+                <div class="grid grid--2 reveal--stagger">
+                    {moonTips.map(item => (
+                        <div class="glass-card moon-card">
+                            <div class="moon-card__icon">{item.icon}</div>
+                            <div class="moon-card__info">
+                                <div class="moon-card__sign">{item.sign}</div>
+                                <h3>{item.title}</h3>
+                                <p>{item.tip}</p>
+                            </div>
+                        </div>
+                    ))}
+                </div>
+
+                <div class="moon-tips__cta reveal">
+                    <div class="glass-card bot-card">
+                        <div class="bot-card__content">
+                            <h4>Хочешь персональный разбор?</h4>
+                            <p>Получи описание своего состояния и рекомендации в нашем интерактивном боте.</p>
+                            <a href="https://t.me/astro_Maria_white_bot" target="_blank" class="btn btn--primary">Запустить бота ✨</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="moon-tips__image glass-card reveal">
+                <img src="/images/photo_2025-06-25_13-16-33.jpg" alt="Maria Moon Tips" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .moon-tips__layout {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 60px;
+        align-items: flex-start;
+    }
+
+    .moon-tips__image {
+        padding: 0;
+        overflow: hidden;
+        aspect-ratio: 4/5;
+        position: sticky;
+        top: 100px;
+    }
+
+    .moon-tips__image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .grid--2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+
+    .moon-card {
+        text-align: left;
+        display: flex;
+        gap: 20px;
+        padding: 24px;
+        align-items: flex-start;
+    }
+
+    .moon-card__icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+    }
+
+    .moon-card__sign {
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        letter-spacing: 0.1em;
+        color: var(--purple);
+        margin-bottom: 4px;
+    }
+
+    .moon-card h3 {
+        font-size: 1rem;
+        margin-bottom: 8px;
+    }
+
+    .moon-card p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        line-height: 1.4;
+    }
+
+    .bot-card {
+        background: linear-gradient(135deg, var(--purple-soft), rgba(59, 130, 246, 0.1));
+        border-color: var(--purple);
+        text-align: center;
+    }
+
+    .bot-card h4 { margin-bottom: 12px; font-size: 1.25rem; }
+    .bot-card p { margin-bottom: 24px; color: var(--text-secondary); }
+
+    @media (max-width: 1024px) {
+        .moon-tips__layout { grid-template-columns: 1fr; }
+        .moon-tips__image { order: -1; max-width: 500px; margin: 0 auto 40px; position: static; }
+        .grid--2 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+        .grid--2 { grid-template-columns: 1fr; }
+    }
+</style>
